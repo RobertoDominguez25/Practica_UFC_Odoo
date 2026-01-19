@@ -1,0 +1,73 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <!-- SON LAS PROPIAS DEFINICIONES DE LAS VISTAS  -->
+  
+    <record model="ir.ui.view" id="vista_ufc_historial_tree"> <!-- NOMBRE DEL ID HAY QUE USAR EL ESPECIFICADO  -->
+      <field name="name">vista_ufc_historial_tree</field> <!-- ES EL NOMBRE DE LA VISTA USAR EL DEL ID  -->
+      <field name="model">ufc.historial</field> <!-- SE PONE NOMBREMODULO.NOMBREMODELO  -->  
+      <field name="arch" type="xml">
+        <tree>
+          <field name="peleador_id"/>
+          <field name="oponente_id"/>
+          <field name="resultado"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="vista_ufc_historial_form">
+      <field name="name">vista_ufc_historial_form</field>
+      <field name="model">ufc.historial</field>
+      <field name="arch" type="xml">
+        <form string="formulario_historial">
+            <sheet>
+                <group name="group_top">
+                    <!-- <field name="peleador_id "/> -->
+                    <field name="peleador_id"/>
+                    <field name="oponente_id"/>
+                    <field name="fecha"/>
+                    <field name="resultado"/>
+                    <field name="metodo"/>
+                </group>
+            </sheet>
+        </form>
+      </field>
+    </record>
+
+
+
+    <!-- ESTO ES UN ACTION, RELACIONA UN MENU CON UNA ACCION QUE DESENCADENA EN EL CLIENTE  -->
+    
+    
+
+    <record model="ir.actions.act_window" id="accion_ufc_historial_form">
+      <field name="name">historial</field>
+      <field name="type">ir.actions.act_window</field>
+      <field name="res_model">ufc.historial</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class ="oe_view_nocontent_create">
+            historial
+        </p>
+        <p> Click <strong> 'Crear' </strong> para añadir nuevos elementos </p>
+      </field>
+    </record>
+
+
+
+    <!-- Menu raiz (Arriba izquierda) -->
+
+    <menuitem name="Peleadores UFC" id="menu_ufc_raiz"/>
+
+    <!-- Segundo nivel (las de arriba) -->
+
+    <menuitem name="Historial de peleas" id="menu_ufc_listado_historial" parent="menu_ufc_raiz"/>
+
+    <!-- Tercer nivel (las que salen del segundo) -->
+
+    <menuitem name="Consultar" id="menu_ufc_historial" parent="menu_ufc_listado_historial"
+              action="accion_ufc_historial_form"/>
+
+  </data>
+</odoo>

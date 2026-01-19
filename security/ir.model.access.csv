@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ufc_peleador,ufc.peleador,model_ufc_peleador,base.group_user,1,1,1,1
+access_ufc_division,ufc.division,model_ufc_division,base.group_user,1,1,1,1
+access_ufc_especialidad,ufc.especialidad,model_ufc_especialidad,base.group_user,1,1,1,1
+access_ufc_p4p,ufc.p4p,model_ufc_p4p,base.group_user,1,1,1,1
+access_ufc_historial,ufc.historial,model_ufc_historial,base.group_user,1,1,1,1

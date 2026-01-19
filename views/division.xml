@@ -1,0 +1,69 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <!-- SON LAS PROPIAS DEFINICIONES DE LAS VISTAS  -->
+    
+    <record model="ir.ui.view" id="vista_ufc_division_tree"> <!-- NOMBRE DEL ID HAY QUE USAR EL ESPECIFICADO  -->
+      <field name="name">vista_ufc_division_tree</field> <!-- ES EL NOMBRE DE LA VISTA USAR EL DEL ID  -->
+      <field name="model">ufc.division</field> <!-- SE PONE NOMBREMODULO.NOMBREMODELO  -->  
+      <field name="arch" type="xml">
+        <tree>
+          <field name="nombre"/>
+          <field name="peso"/>
+        </tree>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="vista_ufc_division_form">
+      <field name="name">vista_ufc_division_form</field>
+      <field name="model">ufc.division</field>
+      <field name="arch" type="xml">
+        <form string="formulario_division">
+            <sheet>
+                <group name="group_top">
+                    <field name="nombre"/>
+                    <field name="peso"/>
+                    <field name="peleador"/>
+                </group>
+            </sheet>
+        </form>
+      </field>
+    </record>
+
+
+
+    <!-- ESTO ES UN ACTION, RELACIONA UN MENU CON UNA ACCION QUE DESENCADENA EN EL CLIENTE  -->
+    
+    
+
+    <record model="ir.actions.act_window" id="accion_ufc_division_form">
+      <field name="name">Listado de divisiones</field>
+      <field name="type">ir.actions.act_window</field>
+      <field name="res_model">ufc.division</field>
+      <field name="view_mode">tree,form</field>
+      <field name="help" type="html">
+        <p class ="oe_view_nocontent_create">
+            Divisiones
+        </p>
+        <p> Click <strong> 'Crear' </strong> para añadir nuevos elementos </p>
+      </field>
+    </record>
+
+
+
+    <!-- Menu raiz (Arriba izquierda) -->
+
+    <menuitem name="Peleadores UFC" id="menu_ufc_raiz"/>
+
+    <!-- Segundo nivel (las de arriba) -->
+
+    <menuitem name="Divisiones" id="menu_ufc_listado_division" parent="menu_ufc_raiz"/>
+
+    <!-- Tercer nivel (las que salen del segundo) -->
+
+    <menuitem name="Consultar" id="menu_ufc_division" parent="menu_ufc_listado_division"
+              action="accion_ufc_division_form"/>
+
+  </data>
+</odoo>
